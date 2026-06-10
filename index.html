@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARCHIVUM/OS — WNCB Tape Archive</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'&gt;&lt;rect width='16' height='16' fill='%23071a07'/&gt;&lt;text x='2' y='12' fill='%2366ff66' font-size='10' font-family='monospace'&gt;9&lt;/text&gt;&lt;/svg&gt;">
+</head>
+<body data-glitch="0">
+
+  <!-- CRT overlay layers -->
+  <div class="crt-scanlines" aria-hidden="true"></div>
+  <div class="crt-vignette" aria-hidden="true"></div>
+  <div class="crt-flicker" aria-hidden="true"></div>
+
+  <!-- BOOT SCREEN -->
+  <section id="boot" class="screen">
+    <pre id="boot-text"></pre>
+    <button id="boot-skip" class="ghost-btn">[ SKIP ]</button>
+  </section>
+
+  <!-- LOGIN SCREEN -->
+  <section id="login" class="screen hidden">
+    <div class="login-box">
+      <pre class="login-logo">
+ ▄▄▄  ▄▄▄  ▄▄▄ ▄  ▄ ▄ ▄   ▄ ▄  ▄ ▄▄▄▄▄    ▄▄▄  ▄▄▄
+ █▄▄█ █▄▄▀ █   █▄▄█ █ █   █ █  █ █ █ █   ▄█  █ █▄▄
+ █  █ █  █ █▄▄ █  █ █  █▄█  █▄▄█ █ █ █   ▀█▄▄█ ▄▄█
+      </pre>
+      <p class="login-sub">ARCHIVUM/OS v2.4 — MIDWEST MEDIA PRESERVATION CO-OP</p>
+      <p class="login-sub dim">CLIENT SITE: WNCB CHANNEL 9 — HARTWELL, OHIO — DECOMMISSIONED 1997</p>
+      <div class="login-roles">
+        <p>TWO ARCHIVISTS ASSIGNED TO THIS SHIFT.<br>One terminal. Choose who drives first — you can switch users anytime.</p>
+        <div class="role-cards">
+          <button class="role-card" data-role="operator">
+            <span class="role-name">OPERATOR</span>
+            <span class="role-desc">Runs the tape deck.<br>Holds station paperwork:<br>broadcast &amp; maintenance logs, memos.</span>
+          </button>
+          <button class="role-card" data-role="auditor">
+            <span class="role-name">AUDITOR</span>
+            <span class="role-desc">Runs the records room.<br>Holds people &amp; money:<br>personnel files, ledgers, sheriff's report.</span>
+          </button>
+        </div>
+        <p class="dim small">TIP: play side by side. Each user sees different files — talk to each other.<br>Headphones down, lights low. The deck does the rest.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESKTOP -->
+  <section id="desktop" class="screen hidden">
+    <header id="menubar">
+      <span class="mb-left">ARCHIVUM/OS</span>
+      <span id="mb-user" class="mb-user"></span>
+      <span class="mb-right">
+        <button id="audio-toggle" class="mb-btn" title="ambience">♪ OFF</button>
+        <button id="switch-user" class="mb-btn">SWITCH USER</button>
+        <button id="reset-game" class="mb-btn danger">WIPE SHIFT</button>
+        <span id="mb-clock">03:00 AM</span>
+      </span>
+    </header>
+
+    <main id="desk">
+      <div id="icons"></div>
+      <div id="windows"></div>
+    </main>
+
+    <footer id="statusbar">
+      <span id="status-text">SHIFT IN PROGRESS — 412 TAPES ON SHELF</span>
+      <span id="status-progress"></span>
+    </footer>
+  </section>
+
+  <!-- SIGNALMASTER modal -->
+  <div id="sm-modal" class="hidden">
+    <div class="sm-box">
+      <pre id="sm-text"></pre>
+      <button id="sm-close" class="ghost-btn">[ DISMISS ]</button>
+    </div>
+  </div>
+
+  <!-- ENDING -->
+  <section id="ending" class="screen hidden">
+    <pre id="ending-text"></pre>
+    <button id="ending-restart" class="ghost-btn hidden">[ POWER OFF ]</button>
+  </section>
+
+  <script src="js/data.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
